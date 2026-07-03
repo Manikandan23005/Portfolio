@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Best Practices -->
+    <meta name="description" content="Manikandan S — Dual Portfolio: Cyber Security SOC/VAPT Analyst & Cloud DevOps Engineer. Discover projects, skills, and certifications.">
+    <title>Manikandan S | Cyber Security & Cloud DevOps Engineer Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="mode-cyber">
+
+    <!-- Interactive 3D Canvas Background -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Cyber Laser Scanline HUD -->
+    <div class="hud-scanline"></div>
+
+    <!-- Hexagonal Grid Overlay -->
+    <div class="grid-overlay"></div>
+
+    <!-- Custom Cursor Ring & Dot -->
+    <div class="custom-cursor" id="customCursor"></div>
+    <div class="custom-cursor-ring" id="customCursorRing"></div>
+
+    <!-- System Reboot Glitch Overlay (Active on mode change) -->
+    <div class="glitch-overlay" id="glitchOverlay">
+        <div class="glitch-console">
+            <div class="console-logs" id="consoleLogs"></div>
+            <div class="console-bar">
+                <div class="console-progress" id="consoleProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Web Audio Sound Toggle -->
+    <button class="sound-toggle-btn" id="soundToggleBtn" aria-label="Toggle Audio Feeds" title="Toggle audio feedback">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" id="soundIcon">
+            <path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+    </button>
+
+    <!-- Navigation Header -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="navLogo">
+                <span class="logo-text">MANIKANDAN<span class="accent">.</span>S</span>
+                <span class="logo-sub" id="logoSub">SEC // DEVOPS</span>
+            </a>
+            
+            <!-- Command Center Toggle Switch -->
+            <div class="mode-toggle-container" id="modeToggleContainer">
+                <div class="mode-toggle-slider" id="modeToggleSlider"></div>
+                <button class="mode-btn active" id="modeBtnCyber" aria-label="Switch to Cyber Protocol">CYBER // SOC</button>
+                <button class="mode-btn" id="modeBtnDevops" aria-label="Switch to DevOps Protocol">DEVOPS // CLOUD</button>
+            </div>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#certifications" class="nav-link">Certifications</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle mobile menu">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="section hero-section">
+        <div class="container">
+            <div class="hero-grid">
+                <!-- Left: Info HUD -->
+                <div class="hero-info">
+                    <div class="hud-badge">
+                        <span class="badge-pulse"></span>
+                        <span id="systemStatusText">CORE SYSTEM: SECURE [SOC OPERATIONAL]</span>
+                    </div>
+                    
+                    <div class="hero-title-container">
+                        <span class="hero-title-name">manikandan_s</span>
+                        <h1 class="hero-main-title glitch-text" id="heroMainTitle" data-text="CYBER SECURITY">CYBER SECURITY</h1>
+                    </div>
+
+                    <p class="hero-subtitle" id="heroSubtitle">
+                        Final-year Computer Science student specializing in <span class="highlight">SOC operations</span>, threat detection, and <span class="highlight">VAPT</span> fundamentals. Seeking to contribute as an entry-level Security Analyst or Associate.
+                    </p>
+
+                    <div class="hero-btns">
+                        <a href="#projects" class="btn btn-primary" id="heroPrimaryBtn">Initialize Scan</a>
+                        <a href="#contact" class="btn btn-secondary" id="heroSecondaryBtn">Transmit Feed</a>
+                    </div>
+
+                    <div class="hero-stats-hud" id="heroStatsHUD">
+                        <div class="stat-box">
+                            <span class="stat-num" id="stat1" data-target="8.75">0.00</span>
+                            <span class="stat-label">B.E. CGPA</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-num" id="stat2" data-target="15">0</span>
+                            <span class="stat-label">Labs / Tools Tuned</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-num" id="stat3" data-target="6">0</span>
+                            <span class="stat-label">Accreditations</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: High Tech Terminal Screen -->
+                <div class="hero-terminal" id="heroTerminal">
+                    <div class="terminal-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="term-title" id="terminalTitle">manikandan@sec-operations:~</span>
+                    </div>
+                    <div class="terminal-body" id="terminalBody">
+                        <span class="term-line"><span class="term-prompt">$ </span><span class="term-cmd">whoami</span></span>
+                        <span class="term-out">manikandan_s // cyber_soc_vapt_analyst</span>
+                        <span class="term-line"><span class="term-prompt">$ </span><span class="term-cmd">cat profile.json</span></span>
+                        <span class="term-out">
+                            {<br>
+                            &nbsp;&nbsp;"location": "Coimbatore, India",<br>
+                            &nbsp;&nbsp;"education": "B.E. CSE (Cyber Security)",<br>
+                            &nbsp;&nbsp;"specialization": ["SOC", "Threat Detection", "VAPT"]<br>
+                            }
+                        </span>
+                        <span class="term-line"><span class="term-prompt">$ </span><span class="term-cmd">check_status --all</span></span>
+                        <span class="term-out highlight">IDS/IPS: ACTIVE<br>Authentication Log Analyzer: TUNED<br>OWASP Top 10 Audit: COMPLETE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <div class="about-grid">
+                <!-- Left: Biography and Education -->
+                <div class="about-bio">
+                    <div class="section-hdr">
+                        <span class="sec-subtitle" id="aboutSubtitle">IDENT // DOSSIER</span>
+                        <h2 class="sec-title" id="aboutTitle">Personal dossier</h2>
+                    </div>
+                    
+                    <div class="about-text" id="aboutTextContent">
+                        <p>
+                            I am a final-year B.E. Computer Science (Cyber Security) student at <strong>Sri Shakthi Institute of Engineering and Technology</strong>. I possess a strong foundation in security protocols, VAPT frameworks, network analysis, and automation scripting.
+                        </p>
+                        <p>
+                            Through hand-on system engineering and mock lab configurations, I have focused on intrusion detection mechanisms, automated log analyses, and auditing systems against OWASP Top 10 vulnerabilities.
+                        </p>
+                    </div>
+
+                    <div class="about-details">
+                        <div class="detail-item">
+                            <span class="detail-lbl">COMM FEED</span>
+                            <span class="detail-val"><a href="mailto:manikandansrinivasan006@gmail.com">manikandansrinivasan006@gmail.com</a></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-lbl">SECURED COMMS</span>
+                            <span class="detail-val">+91 6381965360</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-lbl">NET IDENTIFIER</span>
+                            <span class="detail-val">Coimbatore, India</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-lbl">GIT LOGS</span>
+                            <span class="detail-val"><a href="https://github.com/Manikandan23005" target="_blank" rel="noopener">GitHub/Manikandan23005</a></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Education Timeline -->
+                <div class="about-timeline-section">
+                    <div class="section-hdr">
+                        <span class="sec-subtitle">ACADEMIA // HISTORY</span>
+                        <h2 class="sec-title">Academic Timeline</h2>
+                    </div>
+
+                    <div class="timeline">
+                        <!-- Education Node 1 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot-indicator"></div>
+                            <span class="timeline-time">2023 - 2027</span>
+                            <div class="timeline-card" data-tilt>
+                                <h3 class="timeline-title">B.E. Computer Science (Cyber Security)</h3>
+                                <div class="timeline-org">Sri Shakthi Institute of Engineering and Technology, Coimbatore</div>
+                                <p class="timeline-desc">Specialized training in defense architectures, security concepts, and penetration tools. Maintained an academic standing of <strong>8.75 CGPA</strong>.</p>
+                            </div>
+                        </div>
+
+                        <!-- Education Node 2 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot-indicator"></div>
+                            <span class="timeline-time">2021 - 2023</span>
+                            <div class="timeline-card" data-tilt>
+                                <h3 class="timeline-title">Higher Secondary Certificate (HSC)</h3>
+                                <div class="timeline-org">Government Higher Secondary School, Salem</div>
+                                <p class="timeline-desc">Completed high school education with a focus on Mathematics and Computer Sciences, achieving <strong>80% marks</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section skills-section">
+        <div class="container">
+            <div class="section-hdr">
+                <span class="sec-subtitle" id="skillsSubtitle">MATRIX // ASSETS</span>
+                <h2 class="sec-title" id="skillsTitle">Operational Capabilities</h2>
+            </div>
+            
+            <div class="skills-wrapper">
+                <!-- Skill sets dynamically populated or toggled via JS -->
+                <div class="skills-grid" id="skillsGrid">
+                    <!-- CYBER SKILLS CARDS (VISIBLE BY DEFAULT) -->
+                    <!-- Card 1 -->
+                    <div class="skill-category-card cyber-skill-card" data-tilt>
+                        <div class="skill-cat-hdr">
+                            <i>🛡</i>
+                            <h3 class="skill-cat-title">VAPT & Security Auditing</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-item">
+                                <div class="skill-info"><span class="skill-name">Wireshark & Nmap</span><span class="skill-val-pct">90%</span></div>
+                                <div class="skill-bar-outer"><div class="skill-bar-inner" data-width="90%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span class="skill-name">Burp Suite & OWASP ZAP</span><span class="skill-val-pct">80%</span></div>
+                                <div class="skill-bar-outer"><div class="skill-bar-inner" data-width="80%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span class="skill-name">OpenVAS & Nikto Audit</span><span class="skill-val-pct">75%</span></div>
+                                <div class="skill-bar-outer"><div class="skill-bar-inner" data-width="75%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="skill-category-card cyber-skill-card" data-tilt>
+                        <div class="skill-cat-hdr">
+                            <i>👁</i>
+                            <h3 class="skill-cat-title">SOC Operations & Monitoring</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-item">
+                                <div class="skill-info"><span class="skill-name">Log Triage & Analysis</span><span class="skill-val-pct">85%</span></div>
+                                <div class="skill-bar-outer"><div class="skill-bar-inner" data-width="85%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span class="skill-name">Splunk SIEM (Lab familiar)</span><span class="skill-val-pct">70%</span></div>
+                                <div class="skill-bar-outer"><div class="skill-bar-inner" data-width="70%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span class="skill-name">IDS/IPS Tuning (Loki, iptables)</span><span class="skill-val-pct">80%</span></div>
+                                <div class="skill-bar-outer"><div class="skill-bar-inner" data-width="80%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="skill-category-card cyber-skill-card" data-tilt>
+                        <div class="skill-cat-hdr">
+                            <i>⚙</i>
+                            <h3 class="skill-cat-title">Systems & Comms Administration</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-item">
+                                <div class="skill-info"><span class="skill-name">Linux System Administration</span><span class="skill-val-pct">85%</span></div>
+                                <div class="skill-bar-outer"><div class="skill-bar-inner" data-width="85%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span class="skill-name">Shell Scripting (Bash)</span><span class="skill-val-pct">80%</span></div>
+                                <div class="skill-bar-outer"><div class="skill-bar-inner" data-width="80%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span class="skill-name">Python Security Automation</span><span class="skill-val-pct">85%</span></div>
+                                <div class="skill-bar-outer"><div class="skill-bar-inner" data-width="85%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="skill-category-card cyber-skill-card" data-tilt>
+                        <div class="skill-cat-hdr">
+                            <i>⛓</i>
+                            <h3 class="skill-cat-title">Core Security Frameworks</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-item">
+                                <div class="skill-info"><span class="skill-name">MITRE ATT&CK Framework</span><span class="skill-val-pct">80%</span></div>
+                                <div class="skill-bar-outer"><div class="skill-bar-inner" data-width="80%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span class="skill-name">File Integrity Monitoring</span><span class="skill-val-pct">85%</span></div>
+                                <div class="skill-bar-outer"><div class="skill-bar-inner" data-width="85%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span class="skill-name">TCP/IP & Traffic Analysis</span><span class="skill-val-pct">80%</span></div>
+                                <div class="skill-bar-outer"><div class="skill-bar-inner" data-width="80%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section projects-section">
+        <div class="container">
+            <div class="section-hdr">
+                <span class="sec-subtitle" id="projectsSubtitle">ARCHIVES // ARTIFACTS</span>
+                <h2 class="sec-title" id="projectsTitle">Proof of Concept</h2>
+            </div>
+            
+            <div class="projects-grid" id="projectsGrid">
+                <!-- CYBER PROJECTS (VISIBLE BY DEFAULT) -->
+                <!-- Project 1 -->
+                <article class="project-card cyber-project-card" data-tilt>
+                    <div class="project-terminal-hdr">
+                        <div class="project-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                        <span class="project-path">~/cyber-idps</span>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-type">Security Engineering // Defense</span>
+                        <h3 class="project-title">Intrusion Detection & Prevention System</h3>
+                        <p class="project-desc">
+                            Engineered an agent-based Python IDS/IPS featuring system health and real-time dashboard observability. Automates threat detection on logs/integrity issues and locks out IPs using iptables scripts.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">Flask</span>
+                            <span class="tech-badge">iptables</span>
+                            <span class="tech-badge">Linux Administration</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Manikandan23005/Intrusion-Detection-System" target="_blank" rel="noopener" class="proj-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                GitHub Repo
+                            </a>
+                            <a href="file:///home/satoru/Projects/hacker-devops-portfolio" class="proj-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                                Local Directory
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card cyber-project-card" data-tilt>
+                    <div class="project-terminal-hdr">
+                        <div class="project-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                        <span class="project-path">~/pipeline-analyzer</span>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-type">Security Observability // Log Triage</span>
+                        <h3 class="project-title">CI/CD Pipeline Failure Analyzer</h3>
+                        <p class="project-desc">
+                            Automated log-triage tool mimicking SOC alerts. Uses Jenkins API endpoints to retrieve active pipeline files, run classifications on failed build stages, and analyze security exposures.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-badge">Flask</span>
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">SQLite</span>
+                            <span class="tech-badge">Jenkins API</span>
+                            <span class="tech-badge">Docker</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Manikandan23005/CI-CD-pipeline-Failure-Analyzer" target="_blank" rel="noopener" class="proj-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                GitHub Repo
+                            </a>
+                            <a href="file:///home/satoru/Projects/CI-CD-pipeline-Failure-Analyzer" class="proj-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                                Local Directory
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Internship Experience and Hands-on details -->
+            <div class="practice-container" id="experienceSection">
+                <div class="practice-card">
+                    <div class="practice-header">
+                        <span class="practice-icon" id="expIcon">⚡</span>
+                        <h3 class="practice-title" id="expTitle">Cyber Security Work Log</h3>
+                    </div>
+                    
+                    <div class="practice-item" id="expItem1">
+                        <h4 class="practice-item-title">Cybersecurity Intern — Shadow Fox (Aug 2024)</h4>
+                        <p class="practice-item-desc">
+                            Conducted targeted web penetration assessments, discovered infrastructure loopholes, audited systems against OWASP guidelines, and generated remediation templates. 
+                            <a href="https://www.linkedin.com/posts/manikandan-s-40858b292_shadowfox-cybersecurity-internship-activity-7214978548585877504-bGy0" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">[Verification Post ↗]</a>
+                        </p>
+                    </div>
+
+                    <div class="practice-item" id="expItem2">
+                        <h4 class="practice-item-title">Web Development Intern — Codsoft (Aug 2025)</h4>
+                        <p class="practice-item-desc">
+                            Designed clean user flows and debugged responsiveness on client modules. Constructed secure front-end integrations with back-end APIs.
+                            <a href="https://www.linkedin.com/posts/manikandan-s-40858b292_codsoft-codsoft-internship-activity-7367191910110670849-jtZP" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">[Verification Post ↗]</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <section id="certifications" class="section certifications-section">
+        <div class="container">
+            <div class="section-hdr">
+                <span class="sec-subtitle" id="certsSubtitle">REGISTRY // AWARDS</span>
+                <h2 class="sec-title" id="certsTitle">Validated Accreditations</h2>
+            </div>
+
+            <div class="certifications-grid" id="certsGrid">
+                <!-- CYBER CERTS (VISIBLE BY DEFAULT) -->
+                <!-- Cert 1 -->
+                <div class="cert-card cyber-cert-card" data-tilt>
+                    <span class="cert-badge-icon">🔏</span>
+                    <h3 class="cert-title">ISC2 Certified in Cybersecurity (CC)</h3>
+                    <div class="cert-org">ISC2</div>
+                    <a href="https://www.linkedin.com/posts/manikandan-s-40858b292_isc2-cybersecurity-cc-activity-7305568326292774912-C4U8" target="_blank" rel="noopener" class="cert-link">Inspect License ↗</a>
+                </div>
+
+                <!-- Cert 2 -->
+                <div class="cert-card cyber-cert-card" data-tilt>
+                    <span class="cert-badge-icon">🌐</span>
+                    <h3 class="cert-title">Network Mastery for Ethical Hackers</h3>
+                    <div class="cert-org">Udemy</div>
+                    <a href="https://drive.google.com/file/d/1RHm8KRb3jcrQJXiqJritGl2xBG2OkHQK/view?usp=sharing" target="_blank" rel="noopener" class="cert-link">Inspect License ↗</a>
+                </div>
+
+                <!-- Cert 3 -->
+                <div class="cert-card cyber-cert-card" data-tilt>
+                    <span class="cert-badge-icon">⚙</span>
+                    <h3 class="cert-title">Linux Fundamentals</h3>
+                    <div class="cert-org">TCM Security</div>
+                    <a href="https://www.linkedin.com/posts/manikandan-s-40858b292_tcmsecurity-cybersecurity-linux-activity-7287784501638840320-oepu" target="_blank" rel="noopener" class="cert-link">Inspect License ↗</a>
+                </div>
+
+                <!-- Cert 4 -->
+                <div class="cert-card cyber-cert-card" data-tilt>
+                    <span class="cert-badge-icon">📊</span>
+                    <h3 class="cert-title">Database Management System</h3>
+                    <div class="cert-org">NPTEL, IIT Kharagpur (Elite Grade)</div>
+                    <a href="https://www.linkedin.com/posts/manikandan-s-40858b292_nptel-siet-dbms-activity-7314315049236406272-w8Za" target="_blank" rel="noopener" class="cert-link">Inspect License ↗</a>
+                </div>
+
+                <!-- Cert 5 -->
+                <div class="cert-card cyber-cert-card" data-tilt>
+                    <span class="cert-badge-icon">🐍</span>
+                    <h3 class="cert-title">Python Certification</h3>
+                    <div class="cert-org">HackerRank</div>
+                    <a href="https://www.linkedin.com/posts/manikandan-s-40858b292_python-hackerrank-activity-7384865475761065984-s-_-" target="_blank" rel="noopener" class="cert-link">Inspect License ↗</a>
+                </div>
+
+                <!-- Cert 6 -->
+                <div class="cert-card cyber-cert-card" data-tilt>
+                    <span class="cert-badge-icon">☕</span>
+                    <h3 class="cert-title">Java Basic Certification</h3>
+                    <div class="cert-org">HackerRank</div>
+                    <a href="https://www.linkedin.com/in/manikandan-s-40858b292/" target="_blank" rel="noopener" class="cert-link">Inspect License ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Left: Terminal indicators -->
+                <div class="contact-info-panel">
+                    <div class="section-hdr">
+                        <span class="sec-subtitle">COMM FEED // ESTABLISH</span>
+                        <h2 class="sec-title">Contact Command</h2>
+                    </div>
+
+                    <div class="contact-panel-card">
+                        <div class="contact-item-hdr">
+                            <span class="contact-icon">📧</span>
+                            <span class="contact-lbl">Secure Node Email</span>
+                        </div>
+                        <div class="contact-val-text">
+                            <a href="mailto:manikandansrinivasan006@gmail.com">manikandansrinivasan006@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-panel-card">
+                        <div class="contact-item-hdr">
+                            <span class="contact-icon">📱</span>
+                            <span class="contact-lbl">Hotline Frequency</span>
+                        </div>
+                        <div class="contact-val-text">+91 6381965360</div>
+                    </div>
+
+                    <div class="contact-panel-card">
+                        <div class="contact-item-hdr">
+                            <span class="contact-icon">🖧</span>
+                            <span class="contact-lbl">Social Coordinates</span>
+                        </div>
+                        <div class="contact-val-text" style="display:flex; flex-direction:column; gap:10px; margin-top: 10px;">
+                            <a href="https://www.linkedin.com/in/manikandan-s-40858b292/" target="_blank" rel="noopener">LinkedIn Profile ↗</a>
+                            <a href="https://leetcode.com/u/Manikandan23112005/" target="_blank" rel="noopener">LeetCode Rankings ↗</a>
+                            <a href="https://github.com/Manikandan23005" target="_blank" rel="noopener">GitHub Profile ↗</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Console form -->
+                <div class="form-container">
+                    <div class="console-form">
+                        <div class="terminal-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="term-title" id="formTerminalTitle">manikandan@sec-operations:~/comms-link</span>
+                        </div>
+                        <form class="form-body" id="contactForm">
+                            <div class="form-group">
+                                <label class="form-label" for="formName" id="lblFormName">SOURCE_CALLSIGN (Your Name)</label>
+                                <input class="form-input" type="text" id="formName" name="name" required placeholder="IDENTIFIER">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="formEmail" id="lblFormEmail">CALLBACK_BANDWIDTH (Your Email)</label>
+                                <input class="form-input" type="email" id="formEmail" name="email" required placeholder="REPLY_NODE@MAIL.COM">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="formSubject" id="lblFormSubject">SECTOR_CLASSIFICATION (Subject)</label>
+                                <input class="form-input" type="text" id="formSubject" name="subject" required placeholder="e.g. VAPT AUDIT / SOC INTEGRATION">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="formMessage" id="lblFormMessage">PAYLOAD_ENCRYPTED (Message)</label>
+                                <textarea class="form-input" id="formMessage" name="message" rows="5" required placeholder="TRANSMIT MESSAGE PACKET..."></textarea>
+                            </div>
+                            <button class="form-submit-btn" type="submit" id="formSubmitBtn">
+                                <span>Inject Signals</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    &copy; 2026 Manikandan S. Double-Identity Cyber & DevOps Infrastructure Portfolio. All systems operational.
+                </div>
+                <div class="footer-socials">
+                    <a href="https://github.com/Manikandan23005" target="_blank" rel="noopener" class="social-link" aria-label="GitHub Profile">GitHub</a>
+                    <a href="https://www.linkedin.com/in/manikandan-s-40858b292/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn Profile">LinkedIn</a>
+                    <a href="https://leetcode.com/u/Manikandan23112005/" target="_blank" rel="noopener" class="social-link" aria-label="LeetCode Profile">LeetCode</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Three.js Setup through ESM Module Imports -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
